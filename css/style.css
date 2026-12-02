@@ -1,0 +1,1480 @@
+
+/* ==========================================
+   1. BLACK AND WHITE DESIGN FOUNDATION
+========================================== */
+
+:root {
+    --black: #000000;
+    --dark: #101010;
+    --dark-grey: #191919;
+    --white: #ffffff;
+    --light-grey: #eeeeee;
+    --mid-grey: #888888;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 75px;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--serif);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+button, a {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.eyebrow {
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    line-height: 1.8;
+    color: #888888;
+    text-transform: uppercase;
+}
+
+
+/* ==========================================
+   2. OPENING SCREEN
+========================================== */
+
+.opening-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 35px 20px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at center, #202020 0%, #090909 65%, #000000 100%);
+    opacity: 1;
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+.opening-screen::before {
+    content: "";
+    position: absolute;
+    inset: 25px;
+    border: 1px solid rgba(255,255,255,.13);
+    pointer-events: none;
+}
+
+.opening-screen.is-closing {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.opening-top {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 30px;
+}
+
+.opening-top > p:first-child {
+    color: #bcbcbc;
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.opening-top > span {
+    display: block;
+    width: 45px;
+    height: 1px;
+    margin: 18px auto;
+    background: white;
+}
+
+.opening-top h1 {
+    font-size: clamp(34px, 5vw, 53px);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.opening-top h1 em {
+    color: #bcbcbc;
+    font-weight: 400;
+}
+
+.opening-description {
+    margin-top: 12px;
+    color: #999999;
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   3. ENVELOPE
+========================================== */
+
+.envelope-scene {
+    position: relative;
+    z-index: 2;
+    width: min(440px, 88vw);
+    height: 300px;
+    perspective: 1200px;
+}
+
+.envelope {
+    position: absolute;
+    left: 0;
+    bottom: 25px;
+    width: 100%;
+    height: 235px;
+    transform-style: preserve-3d;
+}
+
+.envelope-ground-shadow {
+    position: absolute;
+    bottom: 12px;
+    left: 8%;
+    width: 84%;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(0,0,0,.8);
+    filter: blur(13px);
+    transition: opacity .7s ease;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    background: linear-gradient(145deg, #eeeeee, #bcbcbc);
+    border: 1px solid #ffffff;
+    box-shadow: 0 20px 50px rgba(0,0,0,.5);
+}
+
+/* Empty envelope interior */
+
+.envelope-interior {
+    position: absolute;
+    z-index: 2;
+    inset: 2px;
+    background:
+        radial-gradient(ellipse at center, #333333 0%, #181818 75%, #090909 100%);
+    opacity: 0;
+    clip-path: polygon(0 0, 100% 0, 50% 48%);
+    transition: opacity .7s ease;
+}
+
+.envelope.open .envelope-interior {
+    opacity: 1;
+}
+
+/* Envelope front panels */
+
+.envelope-front-left,
+.envelope-front-right,
+.envelope-front-bottom {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.envelope-front-left {
+    background: linear-gradient(90deg, #bcbcbc, #eeeeee);
+    clip-path: polygon(0 0, 51% 51%, 0 100%);
+}
+
+.envelope-front-right {
+    background: linear-gradient(270deg, #ffffff, #d8d8d8);
+    clip-path: polygon(100% 0, 49% 51%, 100% 100%);
+}
+
+.envelope-front-bottom {
+    background: linear-gradient(0deg, #bdbdbd, #eeeeee);
+    clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+}
+
+/* Envelope flap */
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 6;
+    width: 0;
+    height: 0;
+    border-left: 220px solid transparent;
+    border-right: 220px solid transparent;
+    border-top: 130px solid #ffffff;
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform .9s ease;
+    backface-visibility: hidden;
+}
+
+/* Real wax seal image */
+
+.envelope-seal {
+    position: absolute;
+    top: 87px;
+    left: 50%;
+    z-index: 8;
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 4px 5px rgba(0,0,0,.55));
+    transition: opacity .5s ease, transform .5s ease;
+}
+
+/* Open flap and remove seal */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(-180deg);
+}
+
+.envelope.open .envelope-seal {
+    opacity: 0;
+    transform: translateX(-50%) scale(.5);
+}
+
+
+/* Opening button */
+
+.open-button {
+    position: relative;
+    z-index: 5;
+    margin-top: 8px;
+    padding: 14px 27px;
+    border: 1px solid white;
+    background: white;
+    color: black;
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 3px;
+    transition: background .3s, color .3s;
+}
+
+.open-button:hover {
+    background: transparent;
+    color: white;
+}
+
+.open-button:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+.open-button span {
+    margin-left: 12px;
+}
+
+.opening-bottom {
+    position: relative;
+    z-index: 2;
+    margin-top: 25px;
+    color: #777777;
+    font-family: var(--sans);
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+
+/* ==========================================
+   4. NAVIGATION
+========================================== */
+
+.navigation {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: 68px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0,0,0,.96);
+    border-bottom: 1px solid #292929;
+    backdrop-filter: blur(15px);
+}
+
+.nav-brand {
+    font-size: 23px;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a,
+.nav-date {
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #bbbbbb;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.nav-date {
+    color: white;
+}
+
+
+/* ==========================================
+   5. HERO
+========================================== */
+
+.hero-section {
+    position: relative;
+    min-height: 690px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 4%;
+    padding: 80px 9%;
+    background: #090909;
+    overflow: hidden;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 570px;
+}
+
+.church-identity {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 50px;
+    color: #bbbbbb;
+    font-family: var(--sans);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    line-height: 1.7;
+}
+
+.hero-church-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    filter: grayscale(100%);
+}
+
+.hero-pretitle {
+    color: #aaaaaa;
+    font-size: 15px;
+    font-style: italic;
+}
+
+.hero-copy h1 {
+    margin-top: 12px;
+    font-size: clamp(54px, 7.5vw, 100px);
+    font-weight: 400;
+    line-height: .98;
+    letter-spacing: -4px;
+}
+
+.hero-copy h1 span {
+    display: block;
+    margin-top: 12px;
+    font-size: .72em;
+    font-style: italic;
+    color: #cccccc;
+}
+
+.hero-divider {
+    width: 85px;
+    height: 1px;
+    margin: 35px 0 25px;
+    background: white;
+}
+
+.hero-description {
+    max-width: 360px;
+    color: #aaaaaa;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.hero-date {
+    margin-top: 35px;
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.discover-link {
+    display: inline-block;
+    margin-top: 48px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #777777;
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.discover-link span {
+    margin-left: 15px;
+    font-size: 15px;
+}
+
+.hero-photo-frame {
+    position: relative;
+    height: 570px;
+    max-width: 500px;
+    width: 100%;
+    justify-self: end;
+    padding: 10px;
+    border: 1px solid #ffffff;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter .8s, transform 1s;
+}
+
+.hero-photo-frame:hover .hero-image {
+    filter: grayscale(0%);
+    transform: scale(1.03);
+}
+
+.frame-caption {
+    position: absolute;
+    bottom: -30px;
+    right: 0;
+    color: #aaaaaa;
+    font-family: var(--sans);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+
+/* ==========================================
+   6. STORY
+========================================== */
+
+.story-section {
+    min-height: 700px;
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    align-items: center;
+    gap: 10%;
+    padding: 110px 12%;
+    background: #ffffff;
+    color: #111111;
+}
+
+.story-photo {
+    position: relative;
+    height: 500px;
+    max-width: 440px;
+    padding: 10px;
+    border: 1px solid #111111;
+}
+
+.story-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter .6s;
+}
+
+.story-photo:hover img {
+    filter: grayscale(0%);
+}
+
+.story-copy {
+    position: relative;
+    max-width: 520px;
+    padding: 25px 0;
+}
+
+.story-copy .eyebrow {
+    color: #666666;
+}
+
+.story-copy h2 {
+    margin: 25px 0;
+    font-size: clamp(36px, 4.5vw, 58px);
+    line-height: 1.13;
+    font-weight: 400;
+}
+
+.story-copy h2 em {
+    display: block;
+    color: #777777;
+    font-weight: 400;
+}
+
+.short-divider {
+    width: 75px;
+    height: 1px;
+    margin: 30px 0;
+    background: #111111;
+}
+
+.story-copy > p:not(.eyebrow) {
+    margin-bottom: 18px;
+    color: #555555;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.story-copy .story-signature {
+    margin-top: 30px;
+    color: #111111;
+    font-style: italic;
+}
+
+.story-watermark {
+    position: absolute;
+    right: 0;
+    bottom: -45px;
+    color: rgba(0,0,0,.06);
+    font-size: 140px;
+    font-style: italic;
+    line-height: 1;
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   7. FEATURE PHOTO
+========================================== */
+
+.feature-section {
+    position: relative;
+    height: 590px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: #111111;
+}
+
+.feature-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    filter: grayscale(100%);
+    transition: transform 1.5s, filter 1s;
+}
+
+.feature-section:hover .feature-image {
+    transform: scale(1.04);
+    filter: grayscale(20%);
+}
+
+.feature-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+}
+
+.feature-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 30px;
+}
+
+.feature-content .eyebrow {
+    color: #dddddd;
+}
+
+.feature-content h2 {
+    margin: 20px 0;
+    font-size: clamp(42px, 7vw, 78px);
+    font-weight: 400;
+}
+
+.feature-content > p:last-child {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+
+/* ==========================================
+   8. MEMORIES / PHOTO COLLAGE
+========================================== */
+
+.memories-section {
+    padding: 115px 9%;
+    background: #111111;
+}
+
+.memories-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 65px;
+}
+
+.memories-heading h2 {
+    margin-top: 18px;
+    font-size: clamp(42px, 5.5vw, 70px);
+    line-height: 1.05;
+    font-weight: 400;
+}
+
+.memories-heading h2 em {
+    color: #aaaaaa;
+}
+
+.memories-heading > p {
+    max-width: 260px;
+    color: #999999;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.photo-collage {
+    display: grid;
+    grid-template-columns: 1.1fr .8fr 1fr;
+    grid-template-rows: 260px 250px;
+    gap: 22px;
+    align-items: stretch;
+}
+
+.collage-photo {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: #222222;
+}
+
+.collage-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: transform .8s, filter .8s;
+}
+
+.collage-photo:hover img {
+    transform: scale(1.07);
+    filter: grayscale(0%);
+}
+
+.collage-one {
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+
+.collage-two {
+    grid-column: 2;
+    grid-row: 1;
+    transform: translateY(25px);
+}
+
+.collage-three {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    transform: translateY(55px);
+}
+
+.collage-four {
+    grid-column: 2;
+    grid-row: 2;
+    transform: translateY(-5px);
+}
+
+.collage-message {
+    display: none;
+}
+
+.collage-caption {
+    margin-top: 65px;
+    text-align: center;
+    color: #888888;
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+
+/* ==========================================
+   9. EVENT DETAILS
+========================================== */
+
+.details-section {
+    padding: 110px 10%;
+    background: #ffffff;
+    color: #111111;
+}
+
+.details-heading {
+    text-align: center;
+}
+
+.details-heading .eyebrow {
+    color: #666666;
+}
+
+.details-heading h2 {
+    margin-top: 15px;
+    font-size: clamp(42px, 5vw, 65px);
+    font-weight: 400;
+}
+
+.details-heading > p:not(.eyebrow) {
+    color: #777777;
+    font-size: 15px;
+    font-style: italic;
+}
+
+.date-display {
+    width: 190px;
+    margin: 40px auto 75px;
+    padding: 20px;
+    border-top: 1px solid #111111;
+    border-bottom: 1px solid #111111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.date-display strong {
+    font-family: var(--serif);
+    font-size: 65px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0;
+}
+
+.schedule {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.schedule-item {
+    display: grid;
+    grid-template-columns: 75px 1fr 160px;
+    gap: 35px;
+    align-items: start;
+    padding: 55px 0;
+    border-top: 1px solid #cccccc;
+}
+
+.schedule-item:last-child {
+    border-bottom: 1px solid #cccccc;
+}
+
+.schedule-number {
+    font-size: 30px;
+    color: #999999;
+    font-style: italic;
+}
+
+.schedule-info .eyebrow {
+    color: #777777;
+}
+
+.schedule-info h3 {
+    margin: 10px 0;
+    font-size: 37px;
+    font-weight: 400;
+}
+
+.schedule-time {
+    margin-bottom: 25px;
+    font-size: 23px;
+    font-style: italic;
+}
+
+.schedule-venue {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.schedule-address {
+    margin-top: 5px;
+    color: #666666;
+    font-size: 14px;
+}
+
+.map-link {
+    display: inline-block;
+    margin-top: 25px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #333333;
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.schedule-side {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    gap: 8px;
+    padding-top: 10px;
+    color: #888888;
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.schedule-side span:first-child {
+    font-family: var(--serif);
+    font-size: 40px;
+    font-style: italic;
+    color: #bbbbbb;
+}
+
+
+/* ==========================================
+   10. CLOSING PHOTO
+========================================== */
+
+.closing-section {
+    position: relative;
+    min-height: 570px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 80px 20px;
+    background: #111111;
+}
+
+.closing-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    filter: grayscale(100%);
+}
+
+.closing-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.58);
+}
+
+.closing-content {
+    position: relative;
+    z-index: 2;
+    padding: 35px;
+    text-align: center;
+}
+
+.closing-content .eyebrow {
+    color: #dddddd;
+}
+
+.closing-content h2 {
+    margin: 25px 0 35px;
+    font-size: clamp(43px, 7vw, 78px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.closing-content h2 em {
+    color: #dddddd;
+}
+
+.closing-link {
+    display: inline-block;
+    padding-bottom: 8px;
+    border-bottom: 1px solid white;
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+
+/* ==========================================
+   11. RSVP
+========================================== */
+
+.rsvp-section {
+    padding: 110px 20px;
+    background: #ffffff;
+    color: #111111;
+    text-align: center;
+}
+
+.rsvp-section .eyebrow {
+    color: #777777;
+}
+
+.rsvp-section h2 {
+    margin: 20px 0;
+    font-size: clamp(42px, 6vw, 65px);
+    font-weight: 400;
+}
+
+.rsvp-section > p:not(.eyebrow):not(.rsvp-date) {
+    max-width: 480px;
+    margin: 0 auto 30px;
+    color: #666666;
+    font-size: 15px;
+}
+
+.rsvp-button {
+    display: inline-block;
+    padding: 17px 30px;
+    background: #000000;
+    border: 1px solid #000000;
+    color: #ffffff;
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.rsvp-button:hover {
+    background: #ffffff;
+    color: #000000;
+}
+
+.rsvp-button span {
+    margin-left: 10px;
+}
+
+.rsvp-date {
+    margin-top: 30px;
+    color: #888888;
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+
+/* ==========================================
+   12. FOOTER
+========================================== */
+
+.footer {
+    padding: 65px 20px 30px;
+    background: #000000;
+    text-align: center;
+}
+
+.footer-church-logo {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 18px;
+    object-fit: contain;
+    filter: grayscale(100%);
+}
+
+.footer-logo {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 18px;
+    border: 1px solid #ffffff;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    font-size: 23px;
+    font-style: italic;
+}
+
+.footer-name {
+    font-size: 22px;
+}
+
+.footer-subtitle {
+    margin-top: 8px;
+    color: #888888;
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.footer-line {
+    width: 45px;
+    height: 1px;
+    margin: 30px auto;
+    background: #ffffff;
+}
+
+.footer-bottom {
+    color: #777777;
+    font-size: 12px;
+    font-style: italic;
+}
+
+
+/* ==========================================
+   13. PHOTO LIGHTBOX
+========================================== */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 65px 75px;
+    background: rgba(0,0,0,.97);
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 85%;
+    max-height: 82vh;
+    object-fit: contain;
+}
+
+.lightbox-close,
+.lightbox-arrow {
+    position: absolute;
+    border: 0;
+    background: transparent;
+    color: white;
+}
+
+.lightbox-close {
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+}
+
+.lightbox-arrow {
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 15px;
+    font-size: 23px;
+}
+
+.lightbox-previous {
+    left: 20px;
+}
+
+.lightbox-next {
+    right: 20px;
+}
+
+.lightbox-counter {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #aaaaaa;
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+
+/* ==========================================
+   14. TABLET
+========================================== */
+
+@media (max-width: 850px) {
+
+    .hero-section {
+        padding: 65px 6%;
+        gap: 4%;
+    }
+
+    .hero-photo-frame {
+        height: 470px;
+    }
+
+    .story-section {
+        padding: 85px 7%;
+        gap: 7%;
+    }
+
+    .story-photo {
+        height: 420px;
+    }
+
+    .schedule-item {
+        grid-template-columns: 55px 1fr 110px;
+        gap: 20px;
+    }
+
+}
+
+
+/* ==========================================
+   15. MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .opening-screen {
+        padding: 30px 15px;
+    }
+
+    .opening-screen::before {
+        inset: 12px;
+    }
+
+    .opening-top {
+        margin-bottom: 12px;
+    }
+
+    .opening-top h1 {
+        font-size: 36px;
+    }
+
+    .opening-description {
+        max-width: 290px;
+        margin: 0 auto;
+    }
+
+    .envelope-scene {
+        width: 88vw;
+        height: 270px;
+    }
+
+    .envelope {
+        height: 210px;
+    }
+
+    .envelope-flap {
+        border-left-width: 44vw;
+        border-right-width: 44vw;
+        border-top-width: 115px;
+    }
+
+    .envelope-seal {
+        top: 78px;
+        width: 58px;
+        height: 58px;
+    }
+
+    .opening-bottom {
+        margin-top: 18px;
+    }
+
+
+    /* NAVIGATION */
+
+    .navigation {
+        height: 60px;
+        padding: 0 4%;
+    }
+
+    .nav-brand {
+        font-size: 18px;
+    }
+
+    .nav-links {
+        gap: 9px;
+    }
+
+    .nav-links a {
+        font-size: 7px;
+        letter-spacing: .3px;
+    }
+
+    .nav-date {
+        display: none;
+    }
+
+
+    /* HERO */
+
+    .hero-section {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        padding: 55px 7% 75px;
+        gap: 45px;
+    }
+
+    .church-identity {
+        margin-bottom: 35px;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(58px, 13vw, 82px);
+        letter-spacing: -3px;
+    }
+
+    .hero-photo-frame {
+        width: 88%;
+        height: 440px;
+        justify-self: end;
+    }
+
+
+    /* STORY */
+
+    .story-section {
+        grid-template-columns: 1fr;
+        gap: 55px;
+        padding: 75px 8%;
+    }
+
+    .story-photo {
+        width: 88%;
+        height: 420px;
+    }
+
+    .story-copy h2 {
+        font-size: 43px;
+    }
+
+
+    /* FEATURE */
+
+    .feature-section {
+        height: 470px;
+    }
+
+    .feature-content h2 {
+        font-size: 44px;
+    }
+
+
+    /* GALLERY */
+
+    .memories-section {
+        padding: 80px 7%;
+    }
+
+    .memories-heading {
+        display: block;
+        margin-bottom: 40px;
+    }
+
+    .memories-heading h2 {
+        font-size: 47px;
+    }
+
+    .memories-heading > p {
+        margin-top: 22px;
+    }
+
+    .photo-collage {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 270px 190px 230px;
+        gap: 12px;
+    }
+
+    .collage-one {
+        grid-column: 1;
+        grid-row: 1;
+        transform: none;
+    }
+
+    .collage-two {
+        grid-column: 2;
+        grid-row: 1;
+        transform: translateY(20px);
+    }
+
+    .collage-message {
+        grid-column: 1 / 3;
+        grid-row: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        background: #ffffff;
+        color: #111111;
+        text-align: center;
+    }
+
+    .collage-initial {
+        font-size: 48px;
+        font-style: italic;
+    }
+
+    .collage-message p {
+        font-size: 14px;
+        line-height: 1.5;
+        font-style: italic;
+    }
+
+    .collage-flourish {
+        width: 35px;
+        height: 1px;
+        margin-top: 10px;
+        background: #111111;
+        font-size: 0;
+    }
+
+    .collage-three {
+        grid-column: 1;
+        grid-row: 3;
+        transform: none;
+    }
+
+    .collage-four {
+        grid-column: 2;
+        grid-row: 3;
+        transform: translateY(15px);
+    }
+
+    .collage-caption {
+        margin-top: 45px;
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+
+    /* DETAILS */
+
+    .details-section {
+        padding: 80px 7%;
+    }
+
+    .date-display {
+        margin-bottom: 50px;
+    }
+
+    .schedule-item {
+        grid-template-columns: 35px 1fr;
+        gap: 12px;
+        padding: 40px 0;
+    }
+
+    .schedule-number {
+        font-size: 22px;
+    }
+
+    .schedule-info h3 {
+        font-size: 31px;
+    }
+
+    .schedule-side {
+        display: none;
+    }
+
+
+    /* CLOSING */
+
+    .closing-section {
+        min-height: 460px;
+    }
+
+    .closing-content h2 {
+        font-size: 45px;
+    }
+
+
+    /* LIGHTBOX */
+
+    .lightbox {
+        padding: 50px 15px;
+    }
+
+    .lightbox img {
+        max-width: 100%;
+        max-height: 75vh;
+    }
+
+    .lightbox-close {
+        top: 10px;
+        right: 15px;
+    }
+
+    .lightbox-previous {
+        left: 0;
+    }
+
+    .lightbox-next {
+        right: 0;
+    }
+
+}
+
+
+/* ==========================================
+   16. ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+}
+
+
+/* MOBILE TOUCH INTERACTION FOR PHOTOGRAPHS */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .hero-image,
+    .story-photo img,
+    .feature-image,
+    .collage-photo img,
+    .closing-image {
+        transition: filter .5s ease;
+    }
+
+    .hero-image:active,
+    .story-photo img:active,
+    .collage-photo img:active {
+        filter: grayscale(0%);
+    }
+
+}
